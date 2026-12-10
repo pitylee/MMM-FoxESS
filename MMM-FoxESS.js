@@ -114,8 +114,8 @@ Module.register("MMM-FoxESS", {
     },
 
     // Everything the battery cabinet drawing needs: the clamped charge, the fill rectangle inside
-    // the front panel (SVG units of the template viewBox), the level colour and the charge direction.
-    batteryInner: { x: 34, y: 14, width: 76, height: 172 },
+    // the level window of the front panel (SVG units of the template viewBox), the level colour and the charge direction.
+    batteryInner: { x: 38, y: 44, width: 82, height: 152 },
     batteryPalette: { low: "#E09690", mid: "#FFE377", high: "#CDEE69", none: "#BBBBBB" },
 
     getBatteryView: function (battery) {

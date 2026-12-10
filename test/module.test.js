@@ -72,23 +72,23 @@ test("battery cabinet: fill height, label and level follow the charge", () => {
 
     const one = view(1);
     assert.equal(one.label, "1");
-    assert.equal(one.fill.height, 1.72);
-    assert.equal(one.fill.y, 184.28);
+    assert.equal(one.fill.height, 1.52);
+    assert.equal(one.fill.y, 194.48);
 
     const half = view(50);
-    assert.deepEqual(half.fill, { x: 34, y: 100, width: 76, height: 86 });
+    assert.deepEqual(half.fill, { x: 38, y: 120, width: 82, height: 76 });
     assert.equal(half.level, "mid");
     assert.equal(half.color, "#FFE377");
 
     const full = view(100);
-    assert.deepEqual(full.fill, { x: 34, y: 14, width: 76, height: 172 });
+    assert.deepEqual(full.fill, { x: 38, y: 44, width: 82, height: 152 });
     assert.equal(full.level, "high");
     assert.equal(full.color, "#CDEE69");
 
     const over = view(130);
     assert.equal(over.charge, 100);
     assert.equal(over.label, "100");
-    assert.equal(over.fill.height, 172);
+    assert.equal(over.fill.height, 152);
     assert.equal(view(-5).charge, 0);
     assert.equal(view(49.6).label, "50");
 });
