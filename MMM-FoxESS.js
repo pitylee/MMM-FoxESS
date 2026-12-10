@@ -12,13 +12,31 @@ Module.register("MMM-FoxESS", {
     defaults: {
         name: "MMM-FoxESS",
         header: null,
+        source: "cloud", // "cloud" | "modbus" | "homeassistant", see README
+        // cloud
         apiKey: null, // prefer the FOXESS_API_KEY environment variable or apiKeyFile, see README
         apiKeyEnv: "FOXESS_API_KEY",
         apiKeyFile: null,
         deviceSN: null, // empty: the first inverter of the account
         baseUrl: "https://www.foxesscloud.com",
-        updateInterval: 5 * 60 * 1000,
+        updateInterval: null, // default per source: cloud 5 min, modbus and homeassistant 30 s
         generationInterval: 15 * 60 * 1000,
+        // modbus
+        host: null,
+        port: 502,
+        unitId: 247,
+        protocol: "tcp", // "tcp" | "rtu-over-tcp"
+        inverterModel: null, // "h1" | "h1-lan" | "h1-g2" | "kh" | "h3" | "h3-pro" | "h3-smart"
+        maxRead: 20,
+        // homeassistant
+        haUrl: null,
+        haToken: null, // prefer the HA_TOKEN environment variable or haTokenFile, see README
+        haTokenEnv: "HA_TOKEN",
+        haTokenFile: null,
+        haEntityPrefix: "",
+        haEntities: {},
+        haInvertBatteryPower: false,
+        haInvertGridPower: false,
         width: '270px',
         debug: false,
         colors: true,

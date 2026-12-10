@@ -1,0 +1,81 @@
+{
+  "sensor.pv_power_now": {
+    "entity_id": "sensor.pv_power_now",
+    "state": "unavailable",
+    "attributes": {
+      "unit_of_measurement": "kW",
+      "friendly_name": "sensor.pv_power_now"
+    },
+    "last_changed": "2026-12-11T13:05:00+00:00",
+    "last_updated": "2026-12-11T13:05:00+00:00"
+  },
+  "sensor.load_power": {
+    "entity_id": "sensor.load_power",
+    "state": "unknown",
+    "attributes": {
+      "unit_of_measurement": "kW",
+      "friendly_name": "sensor.load_power"
+    },
+    "last_changed": "2026-12-11T13:05:00+00:00",
+    "last_updated": "2026-12-11T13:05:00+00:00"
+  },
+  "sensor.grid_ct": {
+    "entity_id": "sensor.grid_ct",
+    "state": "unavailable",
+    "attributes": {
+      "unit_of_measurement": "kW",
+      "friendly_name": "sensor.grid_ct"
+    },
+    "last_changed": "2026-12-11T13:05:00+00:00",
+    "last_updated": "2026-12-11T13:05:00+00:00"
+  },
+  "sensor.invbatpower": {
+    "entity_id": "sensor.invbatpower",
+    "state": "unavailable",
+    "attributes": {
+      "unit_of_measurement": "kW",
+      "friendly_name": "sensor.invbatpower"
+    },
+    "last_changed": "2026-12-11T13:05:00+00:00",
+    "last_updated": "2026-12-11T13:05:00+00:00"
+  },
+  "sensor.battery_soc": {
+    "entity_id": "sensor.battery_soc",
+    "state": "unavailable",
+    "attributes": {
+      "unit_of_measurement": "%",
+      "friendly_name": "sensor.battery_soc"
+    },
+    "last_changed": "2026-12-11T13:05:00+00:00",
+    "last_updated": "2026-12-11T13:05:00+00:00"
+  },
+  "sensor.inverter_state": {
+    "entity_id": "sensor.inverter_state",
+    "state": "unavailable",
+    "attributes": {
+      "friendly_name": "sensor.inverter_state"
+    },
+    "last_changed": "2026-12-11T13:05:00+00:00",
+    "last_updated": "2026-12-11T13:05:00+00:00"
+  },
+  "sensor.solar_energy_today": {
+    "entity_id": "sensor.solar_energy_today",
+    "state": "unknown",
+    "attributes": {
+      "unit_of_measurement": "kWh",
+      "friendly_name": "sensor.solar_energy_today"
+    },
+    "last_changed": "2026-12-11T13:05:00+00:00",
+    "last_updated": "2026-12-11T13:05:00+00:00"
+  },
+  "sensor.solar_energy_total": {
+    "entity_id": "sensor.solar_energy_total",
+    "state": "unavailable",
+    "attributes": {
+      "unit_of_measurement": "kWh",
+      "friendly_name": "sensor.solar_energy_total"
+    },
+    "last_changed": "2026-12-11T13:05:00+00:00",
+    "last_updated": "2026-12-11T13:05:00+00:00"
+  }
+}

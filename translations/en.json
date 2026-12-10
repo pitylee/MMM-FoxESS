@@ -34,5 +34,12 @@
   "FOXESS_RATE_LIMITED": "FoxESS rate limit, retrying later",
   "FOXESS_UNREACHABLE": "FoxESS Cloud unreachable",
   "FOXESS_NO_DEVICE": "No inverter on this FoxESS account",
-  "FOXESS_API_ERROR": "FoxESS API error"
+  "FOXESS_API_ERROR": "FoxESS API error",
+  "FOXESS_CONFIG_ERROR": "FoxESS module configuration error",
+  "FOXESS_MODBUS_UNREACHABLE": "Inverter unreachable over Modbus",
+  "FOXESS_MODBUS_ERROR": "Modbus read error",
+  "FOXESS_HA_NO_TOKEN": "Home Assistant token missing",
+  "FOXESS_HA_AUTH_ERROR": "Home Assistant token invalid",
+  "FOXESS_HA_UNREACHABLE": "Home Assistant unreachable",
+  "FOXESS_HA_NO_DATA": "No FoxESS data in Home Assistant"
 }

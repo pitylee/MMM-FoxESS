@@ -7,7 +7,7 @@
  */
 
 const NodeHelper = require("node_helper");
-const FoxESSFetcher = require("./FoxESSFetcher").FoxESSFetcher;
+const { createFetcher } = require("./sources");
 
 module.exports = NodeHelper.create({
     start: function () {
@@ -25,7 +25,7 @@ module.exports = NodeHelper.create({
             return;
         }
 
-        const fetcher = new FoxESSFetcher({ ...config, identifier });
+        const fetcher = createFetcher({ ...config, identifier });
         this.fetchers[identifier] = fetcher;
 
         fetcher.on("DATA", (data) => {

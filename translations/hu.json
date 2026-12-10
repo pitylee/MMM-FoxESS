@@ -34,5 +34,12 @@
   "FOXESS_RATE_LIMITED": "FoxESS lekérési korlát, később újra",
   "FOXESS_UNREACHABLE": "A FoxESS Cloud nem érhető el",
   "FOXESS_NO_DEVICE": "Nincs inverter a FoxESS fiókban",
-  "FOXESS_API_ERROR": "FoxESS API-hiba"
+  "FOXESS_API_ERROR": "FoxESS API-hiba",
+  "FOXESS_CONFIG_ERROR": "Hibás FoxESS modul-beállítás",
+  "FOXESS_MODBUS_UNREACHABLE": "Az inverter Modbuson nem érhető el",
+  "FOXESS_MODBUS_ERROR": "Modbus olvasási hiba",
+  "FOXESS_HA_NO_TOKEN": "Hiányzik a Home Assistant token",
+  "FOXESS_HA_AUTH_ERROR": "Érvénytelen Home Assistant token",
+  "FOXESS_HA_UNREACHABLE": "A Home Assistant nem érhető el",
+  "FOXESS_HA_NO_DATA": "Nincs FoxESS adat a Home Assistantban"
 }
