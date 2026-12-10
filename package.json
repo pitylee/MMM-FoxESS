@@ -4,7 +4,7 @@
   "description": "MagicMirror module to show information about FoxESS inverters and energy storage systems via the FoxESS Cloud Open API",
   "main": "MMM-FoxESS.js",
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test test/*.test.js"
   },
   "repository": {
     "type": "git",
