@@ -171,7 +171,7 @@ This means: I'm open for feature requests, pull requests, bug reports, ...
 
 ## Screenshots
 
-![MMM-FoxESS](screenshots/MMM-FoxESS.png)
+![MMM-FoxESS](screenshots/MMM-FoxESS-cabinet.png)
 
 *Rendered with the test fixtures: daytime with the battery cabinet charging, night discharging, and the "API key invalid" state.*
 
