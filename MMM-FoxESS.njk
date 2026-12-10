@@ -3,7 +3,40 @@
     <div class="foxess-wrapper{% if not config.colors %} foxess-no-colors{% endif %}{% if currentData == null %} small light dimmed{% endif %}"
         style="width: {{ config.width }}; float: right;"
     >
-        {% if config.showBatteryDisplay and currentData != null and currentData.battery and currentData.battery.batterySoc is number %}
+        {% if config.showBatteryDisplay and currentData != null and config.batteryStyle != "bar" %}
+            <div class="foxess-battery-container foxess-cabinet{% if battery.flow %} foxess-cabinet-{{ battery.flow }}{% endif %}">
+                <svg class="foxess-cabinet-svg" viewBox="0 0 128 200" role="img"
+                     aria-label="{{ translate("BATTERY_CHARGE") }}: {% if battery.known %}{{ battery.charge }}%{% else %}-{% endif %}">
+                    <defs>
+                        <clipPath id="foxess-cabinet-clip-{{ identifier }}">
+                            <rect x="34" y="14" width="76" height="172" rx="5"></rect>
+                        </clipPath>
+                    </defs>
+                    {# Side face, seen in a slight 3/4 view: recessed connector notch and the status LED #}
+                    <path class="foxess-cabinet-side" d="M30 8 L13 12 Q8 13 8 18 L8 183 Q8 188 13 188.6 L30 192 Z"></path>
+                    <rect class="foxess-cabinet-notch" x="11.5" y="22" width="12" height="27" rx="1.5"></rect>
+                    <circle class="foxess-cabinet-plug" cx="17.5" cy="40" r="2.6"></circle>
+                    <rect class="foxess-cabinet-led" x="14.5" y="55" width="6" height="2.6" rx="1.3"
+                          {% if battery.flow == "charging" or battery.flow == "discharging" %}style="fill: {{ "#CDEE69" if (battery.flow == "charging" and config.colors) else ("#FFE377" if config.colors else "#DDDDDD") }}"{% endif %}></rect>
+                    {# Front panel #}
+                    <rect class="foxess-cabinet-front" x="28" y="6" width="88" height="188" rx="9"></rect>
+                    <rect class="foxess-cabinet-inner" x="34" y="14" width="76" height="172" rx="5"></rect>
+                    {% if battery.known and battery.fill.height > 0 %}
+                        <g clip-path="url(#foxess-cabinet-clip-{{ identifier }})">
+                            <rect class="foxess-cabinet-fill" x="{{ battery.fill.x }}" y="{{ battery.fill.y }}" width="{{ battery.fill.width }}" height="{{ battery.fill.height }}" style="fill: {{ battery.color }}"></rect>
+                            <rect class="foxess-cabinet-level" x="{{ battery.fill.x }}" y="{{ battery.fill.y }}" width="{{ battery.fill.width }}" height="1.6" style="fill: {{ battery.color }}"></rect>
+                        </g>
+                    {% endif %}
+                    <rect class="foxess-cabinet-badge" x="64" y="24" width="16" height="3" rx="1.5"></rect>
+                    <text class="foxess-cabinet-label" x="72" y="112" text-anchor="middle">{{ battery.label }}{% if battery.known %}<tspan class="foxess-cabinet-percent" dx="1">%</tspan>{% endif %}</text>
+                    {% if battery.flow == "charging" %}
+                        <path class="foxess-cabinet-arrow" d="M72 126 L81 139 L63 139 Z"{% if config.colors %} style="fill: #CDEE69"{% endif %}></path>
+                    {% elif battery.flow == "discharging" %}
+                        <path class="foxess-cabinet-arrow" d="M63 126 L81 126 L72 139 Z"{% if config.colors %} style="fill: #FFE377"{% endif %}></path>
+                    {% endif %}
+                </svg>
+            </div>
+        {% elif config.showBatteryDisplay and currentData != null and currentData.battery and currentData.battery.batterySoc is number %}
             <div class="foxess-battery-container">
                 <div class="foxess-battery-wrapper">
                     <div class="battery-container">

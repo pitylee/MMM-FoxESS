@@ -173,7 +173,7 @@ This means: I'm open for feature requests, pull requests, bug reports, ...
 
 ![MMM-FoxESS](screenshots/MMM-FoxESS.png)
 
-*Rendered with the test fixtures (daytime with the battery display, night, and the "API key invalid" state).*
+*Rendered with the test fixtures: daytime with the battery cabinet charging, night discharging, and the "API key invalid" state.*
 
 ## Using the module
 
@@ -225,6 +225,8 @@ Please refer to [MMM-FoxESS default configuration](MMM-FoxESS.js) to prevent syn
 | `haInvertBatteryPower` | *Optional* (homeassistant) Flip the sign of the battery entity <br><br>**Type:** `boolean` <br>Default: `false`
 | `haInvertGridPower` | *Optional* (homeassistant) Flip the sign of the grid entity <br><br>**Type:** `boolean` <br>Default: `false`
 | `showBatteryDisplay` | *Optional* Turns showing a battery display on and off <br><br>**Type:** `boolean` (on/off) <br>Default: `false` off
+| `batteryStyle` | *Optional* How the battery display looks. `cabinet`: a drawn battery cabinet (line drawing, made for a black background) with the charge % on its front, a fill that rises with the charge, coloured by level, and an arrow plus side LED for charging (up) or discharging (down). Unknown charge shows an empty cabinet with `-`. Scales with `width`. `bar`: the earlier compact battery image <br><br>**Type:** `string` <br>Default: `cabinet`
+| `batteryThresholds` | *Optional* Charge levels for the cabinet fill colour (with `colors` on): below `low` red, below `high` yellow, otherwise green. With `colors: false` the fill is grey <br><br>**Type:** `object` <br>Default: `{ low: 20, high: 60 }`
 | `showData`       | *Optional* Which rows are shown: `table`, `iconsOnly`, `inverter`, `battery`, `powerMeter`, `load`, `yield` <br><br>**Type:** `object` <br>Default: all `true`
 | `colors`         | *Optional* Turns colors on and off <br><br>**Type:** `boolean` (on/off) <br>Default: `true` on
 | `width`          | *Optional* Width of the module <br><br>**Type:** `string` (CSS) <br>Default: `270px`

@@ -86,3 +86,65 @@
     opacity: 0.9;
     z-index: 2;
 }
+
+/* Battery cabinet (batteryStyle: "cabinet"): light outline, soft fill, made for a black background */
+.foxess-cabinet {
+    flex: 0 0 36%;
+    max-width: 200px;
+}
+
+.foxess-cabinet-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.foxess-cabinet-side {
+    fill: rgba(255, 255, 255, 0.06);
+    stroke: rgba(255, 255, 255, 0.55);
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+}
+
+.foxess-cabinet-notch {
+    fill: rgba(0, 0, 0, 0.85);
+    stroke: rgba(255, 255, 255, 0.4);
+    stroke-width: 1;
+}
+
+.foxess-cabinet-plug { fill: rgba(255, 255, 255, 0.35); }
+.foxess-cabinet-led { fill: rgba(255, 255, 255, 0.3); }
+
+.foxess-cabinet-front {
+    fill: rgba(255, 255, 255, 0.1);
+    stroke: rgba(255, 255, 255, 0.8);
+    stroke-width: 1.5;
+}
+
+.foxess-cabinet-inner {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.12);
+    stroke-width: 1;
+}
+
+.foxess-cabinet-fill { opacity: 0.45; }
+.foxess-cabinet-level { opacity: 0.9; }
+.foxess-cabinet-badge { fill: rgba(255, 255, 255, 0.35); }
+
+.foxess-cabinet-label {
+    fill: #FFFFFF;
+    font-family: inherit;
+    font-size: 37px;
+    font-weight: bold;
+    paint-order: stroke;
+    stroke: rgba(0, 0, 0, 0.55);
+    stroke-width: 3px;
+}
+
+.foxess-cabinet-percent {
+    font-size: 22px;
+    font-weight: normal;
+}
+
+.foxess-cabinet-arrow { fill: #DDDDDD; }

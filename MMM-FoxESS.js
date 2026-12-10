@@ -46,6 +46,8 @@ Module.register("MMM-FoxESS", {
             numDecimalDigits: 2,
         },
         showBatteryDisplay: false,
+        batteryStyle: "cabinet", // "cabinet" (drawn battery cabinet with the charge %) | "bar" (the compact image)
+        batteryThresholds: { low: 20, high: 60 }, // charge % below low: red, below high: yellow, else green
         showData: {
             table: true,
             iconsOnly: true,
@@ -93,6 +95,8 @@ Module.register("MMM-FoxESS", {
             translate: this.translate.bind(this),
             getWattString: this.getWattString.bind(this),
             getEnergyString: this.getEnergyString.bind(this),
+            battery: this.getBatteryView(this.currentData?.battery),
+            identifier: this.identifier,
         };
     },
 
@@ -107,6 +111,41 @@ Module.register("MMM-FoxESS", {
         }
 
         return `${value} W`;
+    },
+
+    // Everything the battery cabinet drawing needs: the clamped charge, the fill rectangle inside
+    // the front panel (SVG units of the template viewBox), the level colour and the charge direction.
+    batteryInner: { x: 34, y: 14, width: 76, height: 172 },
+    batteryPalette: { low: "#E09690", mid: "#FFE377", high: "#CDEE69", none: "#BBBBBB" },
+
+    getBatteryView: function (battery) {
+        const thresholds = { low: 20, high: 60, ...(this.config.batteryThresholds || {}) };
+        const inner = this.batteryInner;
+        const soc = battery?.batterySoc;
+        const known = typeof soc === "number" && Number.isFinite(soc);
+        const charge = known ? Math.min(100, Math.max(0, Math.round(soc))) : null;
+
+        let level = null;
+        if (known) {
+            level = charge < thresholds.low ? "low" : charge < thresholds.high ? "mid" : "high";
+        }
+
+        const power = battery?.batteryChargeDischargePower;
+        let flow = null;
+        if (typeof power === "number" && Number.isFinite(power)) {
+            flow = power > 0 ? "charging" : power < 0 ? "discharging" : "idle";
+        }
+
+        const fillHeight = known ? Math.round(inner.height * charge) / 100 : 0;
+        return {
+            known,
+            charge,
+            label: known ? String(charge) : "-",
+            level,
+            flow,
+            color: this.config.colors && level ? this.batteryPalette[level] : this.batteryPalette.none,
+            fill: { x: inner.x, y: Math.round((inner.y + inner.height - fillHeight) * 100) / 100, width: inner.width, height: fillHeight },
+        };
     },
 
     getEnergyString: function (value) {
