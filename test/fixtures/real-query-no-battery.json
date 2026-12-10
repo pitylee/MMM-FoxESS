@@ -1,0 +1,14 @@
+{
+  "errno": 0,
+  "msg": "success",
+  "result": [
+    {
+      "deviceSN": "60T1000000NOBAT",
+      "datas": [
+        { "variable": "runningState", "unit": "", "name": "Running State", "value": 163, "time": "2026-06-01 12:00:00 CEST+0200" },
+        { "variable": "pvPower", "unit": "kW", "name": "PVPower", "value": 0.75, "time": "2026-06-01 12:00:00 CEST+0200" },
+        { "variable": "generationPower", "unit": "kW", "name": "Output Power", "value": 0.7, "time": "2026-06-01 12:00:00 CEST+0200" }
+      ]
+    }
+  ]
+}

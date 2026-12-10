@@ -1,0 +1,22 @@
+{
+  "errno": 0,
+  "msg": "success",
+  "result": {
+    "currentPage": 1,
+    "pageSize": 10,
+    "total": 1,
+    "data": [
+      {
+        "deviceSN": "60BH50000000TEST",
+        "moduleSN": "609W5000000TEST",
+        "stationID": "00000000-0000-0000-0000-000000000000",
+        "stationName": "Test station",
+        "status": 1,
+        "hasPV": true,
+        "hasBattery": true,
+        "deviceType": "H1-5.0-E-G2",
+        "productType": "H"
+      }
+    ]
+  }
+}

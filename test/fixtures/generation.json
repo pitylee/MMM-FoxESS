@@ -1,0 +1,9 @@
+{
+  "errno": 0,
+  "msg": "success",
+  "result": {
+    "today": 18.4,
+    "month": 312.7,
+    "cumulative": 15234.9
+  }
+}

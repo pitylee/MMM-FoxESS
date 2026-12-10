@@ -1,0 +1,152 @@
+
+{% if not (config.hidden | default(false)) %}
+    <div class="foxess-wrapper{% if not config.colors %} foxess-no-colors{% endif %}{% if currentData == null %} small light dimmed{% endif %}"
+        style="width: {{ config.width }}; float: right;"
+    >
+        {% if config.showBatteryDisplay and currentData != null and currentData.battery and currentData.battery.batterySoc is number %}
+            <div class="foxess-battery-container">
+                <div class="foxess-battery-wrapper">
+                    <div class="battery-container">
+                        <div class="battery-empty battery-image"></div>
+                        <div class="battery-fill battery-image" style="height: {{ currentData.battery.batterySoc }}%;"></div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="foxess-table-container">
+            {% if currentData == null and error != null %}
+                <span class="foxess-error">{{ translate(error) }}</span>{{ config.placeholder }}
+            {% elif currentData == null %}
+                {{ translate("LOADING") }}{{ config.placeholder }}
+            {% elif (config.showData.table | default(true)) %}
+                <table>
+                    <tbody>
+                    {% if (config.showData.battery | default(false)) and currentData.battery and currentData.battery.batterySoc is number %}
+                        <tr>
+                            <td>{{ translate("BATTERY_CHARGE") }}: </td>
+                            <td>
+                                <span class="subinfo">
+                                    <span class="icon">⚡ </span>
+                                </span>
+                                {{ currentData.battery.batterySoc }}%
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>{{ translate("BATTERY_POWER") }}: </td>
+                            <td>
+                                {% if currentData.battery.batteryChargeDischargePower is number %}
+                                    {% if currentData.battery.batteryChargeDischargePower < 0 %}
+                                        <span class="subinfo discharging">
+                                            <span class="icon">🔋 </span>
+                                            {% if not (config.showData.iconsOnly | default(true)) %}
+                                                {{ translate("BATTERY_DISCHARGING") }}
+                                            {% endif %}
+                                        </span>
+                                    {% elif currentData.battery.batteryChargeDischargePower > 0 %}
+                                        <span class="subinfo charging">
+                                            <span class="icon">🪫 </span>
+                                            {% if not (config.showData.iconsOnly | default(true)) %}
+                                                {{ translate("BATTERY_CHARGING") }}
+                                            {% endif %}
+                                        </span>
+                                    {% endif %}
+                                    {{ getWattString(currentData.battery.batteryChargeDischargePower) }}
+                                {% else %}
+                                    {{ config.placeholder }}
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endif %}
+
+                    {% if (config.showData.inverter | default(false)) %}
+                        <tr>
+                            <td>{{ translate("INVERTER_STATE") }}: </td>
+                            <td>
+                                {% if currentData.inverter and currentData.inverter.inverterState %}
+                                    {{ translate(currentData.inverter.inverterState) }}
+                                {% else %}
+                                    {{ config.placeholder }}
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>{{ translate("PV_POWER") }}: </td>
+                            <td>
+                                {% if currentData.inverter and currentData.inverter.pvPower is number %}
+                                    <span class="subinfo">
+                                        <span class="icon">☀️ </span>
+                                    </span>
+                                    {{ getWattString(currentData.inverter.pvPower) }}
+                                {% else %}
+                                    {{ config.placeholder }}
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endif %}
+
+                    {% if (config.showData.load | default(false)) %}
+                        <tr>
+                            <td>{{ translate("LOAD_POWER") }}: </td>
+                            <td>
+                                {% if currentData.load and currentData.load.loadPower is number %}
+                                    {{ getWattString(currentData.load.loadPower) }}
+                                {% else %}
+                                    {{ config.placeholder }}
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endif %}
+
+                    {% if (config.showData.powerMeter | default(false)) and currentData.powerMeter and currentData.powerMeter.activePower is number %}
+                        <tr>
+                            <td>
+                                {% if currentData.powerMeter.activePower < 0 %}
+                                    {{ translate("POWER_METER_CONSUMING") }}:
+                                {% else %}
+                                    {{ translate("POWER_METER_BACKFEEDING") }}:
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if currentData.powerMeter.activePower < 0 %}
+                                    <span class="subinfo">
+                                        <span class="icon">⚡ </span>
+                                    </span>
+                                {% else %}
+                                    <span class="subinfo">
+                                        <span class="icon">☀️ </span>
+                                    </span>
+                                {% endif %}
+                                {{ getWattString(currentData.powerMeter.activePower) }}
+                            </td>
+                        </tr>
+                    {% endif %}
+
+                    {% if (config.showData.yield | default(false)) and currentData.yield %}
+                        <tr>
+                            <td>{{ translate("YIELD_TODAY") }}: </td>
+                            <td>{{ getEnergyString(currentData.yield.today) }}</td>
+                        </tr>
+                        <tr>
+                            <td>{{ translate("YIELD_TOTAL") }}: </td>
+                            <td>{{ getEnergyString(currentData.yield.cumulative) }}</td>
+                        </tr>
+                    {% endif %}
+
+                    <tr>
+                        <td colspan="2">
+                            {% if error != null %}
+                                <small class="foxess-error"><i>{{ translate(error) }}</i></small>
+                            {% elif lastUpdate %}
+                                <small><i>{{ translate("LAST_UPDATE") }}: {{ lastUpdate }}</i></small>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            {% endif %}
+        </div>
+    </div>
+{% endif %}

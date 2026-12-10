@@ -1,0 +1,32 @@
+{
+  "name": "mmm-foxess",
+  "version": "1.0.0",
+  "description": "MagicMirror module to show information about FoxESS inverters and energy storage systems via the FoxESS Cloud Open API",
+  "main": "MMM-FoxESS.js",
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pitylee/MMM-FoxESS.git"
+  },
+  "keywords": [
+    "magicmirror",
+    "foxess",
+    "solar",
+    "inverter",
+    "energy",
+    "storage",
+    "system"
+  ],
+  "author": "Beh",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/pitylee/MMM-FoxESS/issues"
+  },
+  "homepage": "https://github.com/pitylee/MMM-FoxESS#readme",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,20 @@
+{
+  "errno": 0,
+  "msg": "success",
+  "result": [
+    {
+      "deviceSN": "60BH50000000TEST",
+      "datas": [
+        { "variable": "runningState", "unit": "", "name": "Running State", "value": 163, "time": "2026-06-01 12:00:00 CEST+0200" },
+        { "variable": "pvPower", "unit": "kW", "name": "PVPower", "value": 4.321, "time": "2026-06-01 12:00:00 CEST+0200" },
+        { "variable": "generationPower", "unit": "kW", "name": "Output Power", "value": 3.9, "time": "2026-06-01 12:00:00 CEST+0200" },
+        { "variable": "loadsPower", "unit": "kW", "name": "Load Power", "value": 0.85, "time": "2026-06-01 12:00:00 CEST+0200" },
+        { "variable": "gridConsumptionPower", "unit": "kW", "name": "GridConsumption Power", "value": 0, "time": "2026-06-01 12:00:00 CEST+0200" },
+        { "variable": "feedinPower", "unit": "kW", "name": "Feed-in Power", "value": 2.15, "time": "2026-06-01 12:00:00 CEST+0200" },
+        { "variable": "SoC", "unit": "%", "name": "SoC", "value": 76, "time": "2026-06-01 12:00:00 CEST+0200" },
+        { "variable": "batChargePower", "unit": "kW", "name": "Charge Power", "value": 1.2, "time": "2026-06-01 12:00:00 CEST+0200" },
+        { "variable": "batDischargePower", "unit": "kW", "name": "Discharge Power", "value": 0, "time": "2026-06-01 12:00:00 CEST+0200" }
+      ]
+    }
+  ]
+}
